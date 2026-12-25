@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نَسَق | Nasaq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#263653;
+  --navy2:#344562;
+  --purple:#8D7AA8;
+  --purple-light:#F0ECF5;
+  --green:#78927D;
+  --green-light:#EAF1EB;
+  --bg:#F6F5F8;
+  --white:#fff;
+  --text:#29354A;
+  --muted:#9298A5;
+  --border:#ECEBF0;
+  --shadow:0 8px 30px rgba(38,54,83,.045);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"IBM Plex Sans Arabic","DM Sans",sans-serif;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:250px;background:var(--navy);color:white;
+  padding:27px 18px;display:flex;flex-direction:column;
+  position:fixed;right:0;top:0;bottom:0;z-index:5;
+}
+.logo{display:flex;align-items:center;gap:12px;padding:0 10px 35px}
+.logo-mark{
+  width:40px;height:40px;border-radius:13px;background:var(--purple);
+  display:grid;place-items:center;font-size:22px;font-weight:800;
+}
+.logo-name{font-size:22px;font-weight:700;letter-spacing:.3px}
+.logo-sub{font-size:10px;color:#BFC6D3;letter-spacing:1.5px}
+.nav-label{font-size:10px;color:#AAB4C5;padding:12px 13px 9px;letter-spacing:1px}
+.nav-btn{
+  width:100%;border:0;background:transparent;color:#C7CEDA;
+  text-align:right;padding:12px 13px;border-radius:10px;
+  display:flex;align-items:center;gap:12px;margin:3px 0;font-size:13px;
+  transition:.2s;
+}
+.nav-btn:hover,.nav-btn.active{background:#FFFFFF16;color:white}
+.nav-btn.active{box-shadow:inset -3px 0 var(--purple)}
+.nav-icon{font-size:17px;width:22px;text-align:center}
+.sidebar-bottom{margin-top:auto}
+.plan-card{
+  background:#FFFFFF12;border:1px solid #FFFFFF1C;border-radius:14px;
+  padding:15px;margin:18px 2px;
+}
+.plan-card strong{font-size:13px}
+.plan-card p{font-size:11px;color:#C4CAD5;line-height:1.7;margin:7px 0 12px}
+.plan-card button{background:var(--purple);color:white;border:0;border-radius:8px;padding:8px 12px;font-size:11px}
+.profile{display:flex;align-items:center;gap:10px;padding:15px 8px 0;border-top:1px solid #FFFFFF20}
+.avatar{width:36px;height:36px;border-radius:50%;background:#B9AACD;color:var(--navy);display:grid;place-items:center;font-weight:700}
+.profile small{display:block;color:#BFC6D3;font-size:10px;margin-top:3px}
+.main{margin-right:250px;width:calc(100% - 250px);min-height:100vh}
+.topbar{
+  height:75px;background:#FFFFFFD9;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 36px;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px);
+}
+.breadcrumb{font-size:13px;color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:12px}
+.icon-btn{border:1px solid var(--border);background:white;border-radius:10px;width:38px;height:38px;color:var(--navy)}
+.lang-btn{border:1px solid var(--border);background:white;border-radius:9px;padding:9px 12px;font-size:11px;color:var(--navy)}
+.content{padding:32px 36px 50px;max-width:1500px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:27px}
+h1{font-size:25px;color:var(--navy);margin:0 0 7px;font-weight:700}
+.subtitle{font-size:12px;color:var(--muted);margin:0}
+.primary-btn{
+  border:0;background:var(--navy);color:white;padding:11px 17px;
+  border-radius:10px;font-size:12px;display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 5px 13px #26365320;transition:.2s;
+}
+.primary-btn:hover{background:var(--navy2);transform:translateY(-1px)}
+.secondary-btn{border:1px solid var(--border);background:white;color:var(--navy);padding:10px 14px;border-radius:9px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.stat-card,.panel,.table-panel,.form-panel{
+  background:white;border:1px solid var(--border);border-radius:15px;
+  box-shadow:var(--shadow);
+}
+.stat-card{padding:19px}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:17px}
+.purple-bg{background:var(--purple-light);color:var(--purple)}
+.green-bg{background:var(--green-light);color:var(--green)}
+.navy-bg{background:#EAF0F7;color:var(--navy)}
+.stat-label{font-size:11px;color:var(--muted)}
+.stat-number{font-family:"DM Sans",sans-serif;font-size:27px;font-weight:700;color:var(--navy);margin:12px 0 5px}
+.stat-note{font-size:10px;color:var(--green)}
+.stat-note.neutral{color:var(--muted)}
+.dashboard-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:17px;margin-bottom:20px}
+.panel{padding:21px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px}
+.panel-title{font-size:14px;font-weight:700;color:var(--navy)}
+.panel-sub{font-size:10px;color:var(--muted);margin-top:4px}
+.chart{height:190px;display:flex;align-items:flex-end;justify-content:space-around;gap:12px;padding:12px 5px 0;border-bottom:1px solid var(--border)}
+.bar-group{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;flex:1}
+.bar-pair{height:150px;display:flex;align-items:flex-end;gap:5px}
+.bar{width:13px;border-radius:5px 5px 2px 2px;background:#D9D0E5;min-height:5px}
+.bar.alt{background:var(--navy)}
+.bar-label{font-size:10px;color:var(--muted)}
+.legend{display:flex;gap:15px;margin-top:15px;font-size:10px;color:var(--muted)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:5px}
+.status-list{display:flex;flex-direction:column;gap:19px;padding:6px 0}
+.status-row{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.status-name{display:flex;align-items:center;gap:9px}
+.status-dot{width:9px;height:9px;border-radius:50%}
+.progress{height:7px;background:#F0EFF3;border-radius:10px;margin-top:9px;overflow:hidden}
+.progress span{display:block;height:100%;border-radius:10px}
+.table-panel{overflow:hidden}
+.table-head{display:flex;align-items:center;justify-content:space-between;padding:20px 21px;border-bottom:1px solid var(--border)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{text-align:right;padding:13px 20px;background:#FBFAFC;color:var(--muted);font-size:10px;font-weight:500}
+td{padding:15px 20px;border-top:1px solid #F1F0F3;font-size:11px}
+.customer{display:flex;align-items:center;gap:9px;font-weight:600}
+.mini-avatar{width:29px;height:29px;border-radius:9px;background:var(--purple-light);color:var(--purple);display:grid;place-items:center;font-size:11px}
+.pill{display:inline-block;border-radius:20px;padding:5px 9px;font-size:9px;white-space:nowrap}
+.pill-new{background:#F0ECF5;color:#806A9E}
+.pill-progress{background:#F9F0E3;color:#B1844C}
+.pill-done{background:var(--green-light);color:#64816A}
+.priority{font-size:10px}
+.priority.high{color:#C76E70}.priority.medium{color:#B1844C}.priority.low{color:var(--green)}
+.empty{padding:35px;text-align:center;color:var(--muted);font-size:12px}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.filters input,.filters select,.field input,.field select,.field textarea{
+  border:1px solid var(--border);background:white;border-radius:9px;
+  padding:10px 12px;font-size:11px;color:var(--text);outline:none;width:100%;
+}
+.filters input{width:210px}
+input:focus,select:focus,textarea:focus{border-color:var(--purple)!important;box-shadow:0 0 0 3px #8D7AA815}
+.form-panel{padding:24px;max-width:720px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;color:var(--navy);font-weight:600}
+.field textarea{min-height:125px;resize:vertical}
+.form-actions{display:flex;justify-content:flex-end;margin-top:22px}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.setting-card{background:white;border:1px solid var(--border);border-radius:15px;padding:22px}
+.setting-card h3{font-size:14px;color:var(--navy);margin:0 0 6px}
+.setting-card p{font-size:11px;color:var(--muted);line-height:1.8;margin:0 0 19px}
+.setting-card .field{margin-bottom:15px}
+.store-link{background:#F7F5F9;border-radius:9px;padding:12px;font-size:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;direction:ltr}
+.copy-btn{border:0;background:var(--purple-light);color:var(--purple);padding:7px 10px;border-radius:7px;font-size:10px}
+.toast{position:fixed;bottom:25px;left:25px;background:var(--navy);color:white;padding:13px 18px;border-radius:10px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.25s;z-index:10;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.mobile-menu{display:none}
+body.en{direction:ltr;font-family:"DM Sans",sans-serif}
+body.en .sidebar{right:auto;left:0}
+body.en .main{margin-right:0;margin-left:250px}
+body.en .nav-btn{text-align:left}
+body.en th{text-align:left}
+body.en .customer{flex-direction:row}
+body.en .topbar,body.en .content{direction:ltr}
+body.en .field label{text-align:left}
+body.en .store-link{direction:ltr}
+@media(max-width:1000px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .dashboard-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .sidebar{width:250px;transform:translateX(100%);transition:.25s}
+ .sidebar.open{transform:translateX(0)}
+ body.en .sidebar{transform:translateX(-100%)}
+ body.en .sidebar.open{transform:translateX(0)}
+ .main{margin:0!important;width:100%}
+ .topbar{height:65px;padding:0 16px}
+ .content{padding:23px 15px 35px}
+ .mobile-menu{display:inline-block}
+ .stats{gap:10px}
+ .stat-card{padding:14px}
+ .stat-number{font-size:23px}
+ .page-heading{align-items:flex-start}
+ .page-heading h1{font-size:21px}
+ .dashboard-grid{gap:12px}
+ .panel{padding:16px}
+ .form-grid,.settings-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .filters input{width:100%}
+ .filters{width:100%}
+ .table-head{align-items:flex-start;gap:12px;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="logo">
+    <div class="logo-mark">ن</div>
+    <div><div class="logo-name">نَسَق</div><div class="logo-sub">CUSTOMER EXPERIENCE</div></div>
+  </div>
+  <div class="nav-label" data-ar="القائمة الرئيسية" data-en="MAIN MENU">القائمة الرئيسية</div>
+  <button class="nav-btn active" data-page="overview" onclick="showPage('overview',this)"><span class="nav-icon">⌂</span><span data-ar="نظرة عامة" data-en="Overview">نظرة عامة</span></button>
+  <button class="nav-btn" data-page="inquiries" onclick="showPage('inquiries',this)"><span class="nav-icon">▤</span><span data-ar="الاستفسارات" data-en="Inquiries">الاستفسارات</span></button>
+  <button class="nav-btn" data-page="add" onclick="showPage('add',this)"><span class="nav-icon">＋</span><span data-ar="إضافة استفسار" data-en="Add inquiry">إضافة استفسار</span></button>
+  <div class="nav-label" data-ar="إدارة المتجر" data-en="STORE MANAGEMENT">إدارة المتجر</div>
+  <button class="nav-btn" data-page="settings" onclick="showPage('settings',this)"><span class="nav-icon">⚙</span><span data-ar="إعدادات المتجر" data-en="Store settings">إعدادات المتجر</span></button>
+  <div class="sidebar-bottom">
+    <div class="plan-card">
+      <strong data-ar="مساحة نمو متجرك" data-en="Grow your store">مساحة نمو متجرك</strong>
+      <p data-ar="نَسَق يساعدك على تنظيم تواصلك مع عملائك في مكان واحد." data-en="Keep all your customer conversations organized in one place.">نَسَق يساعدك على تنظيم تواصلك مع عملائك في مكان واحد.</p>
+      <button onclick="showToast('قريباً') " data-ar="اكتشف المزيد" data-en="Learn more">اكتشف المزيد</button>
+    </div>
+    <div class="profile"><div class="avatar">N</div><div><strong style="font-size:12px" data-ar="مساحة متجري" data-en="My workspace">مساحة متجري</strong><small data-ar="حساب تجريبي" data-en="Demo account">حساب تجريبي</small></div></div>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="icon-btn mobile-menu" onclick="toggleMenu()">☰</button>
+    <div class="breadcrumb" data-ar="مساحة العمل / لوحة التحكم" data-en="Workspace / Dashboard">مساحة العمل / لوحة التحكم</div>
+  </div>
+  <div class="top-actions">
+    <button class="lang-btn" onclick="toggleLanguage()">EN / AR</button>
+    <button class="icon-btn" onclick="showToast('لا توجد إشعارات جديدة')">♧</button>
+  </div>
+</header>
+
+<div class="content">
+<section class="page active" id="overview">
+  <div class="page-heading">
+    <div><h1 data-ar="صباح الخير 👋" data-en="Good morning 👋">صباح الخير 👋</h1><p class="subtitle" data-ar="إليك ملخص نشاط متجرك اليوم." data-en="Here is your store activity at a glance.">إليك ملخص نشاط متجرك اليوم.</p></div>
+    <button class="primary-btn" onclick="showPage('add')" data-ar="＋ استفسار جديد" data-en="＋ New inquiry">＋ استفسار جديد</button>
+  </div>
+  <div class="stats">
+    <div class="stat-card"><div class="stat-top"><span class="stat-label" data-ar="إجمالي الاستفسارات" data-en="Total inquiries">إجمالي الاستفسارات</span><span class="stat-icon navy-bg">▤</span></div><div class="stat-number" id="totalCount">04</div><div class="stat-note neutral" data-ar="جميع الاستفسارات المسجلة" data-en="All recorded inquiries">جميع الاستفسارات المسجلة</div></div>
+    <div class="stat-card"><div class="stat-top"><span class="stat-label" data-ar="استفسارات جديدة" data-en="New inquiries">استفسارات جديدة</span><span class="stat-icon purple-bg">✳</span></div><div class="stat-number" id="newCount">02</div><div class="stat-note" data-ar="بانتظار المراجعة" data-en="Waiting for review">بانتظار المراجعة</div></div>
+    <div class="stat-card"><div class="stat-top"><span class="stat-label" data-ar="قيد المعالجة" data-en="In progress">قيد المعالجة</span><span class="stat-icon" style="background:#F9F0E3;color:#B1844C">◷</span></div><div class="stat-number" id="progressCount">01</div><div class="stat-note neutral" data-ar="تتم متابعتها حالياً" data-en="Currently being handled">تتم متابعتها حالياً</div></div>
+    <div class="stat-card"><div class="stat-top"><span class="stat-label" data-ar="تم الحل" data-en="Resolved">تم الحل</span><span class="stat-icon green-bg">✓</span></div><div class="stat-number" id="doneCount">01</div><div class="stat-note" data-ar="استفسارات مكتملة" data-en="Completed inquiries">استفسارات مكتملة</div></div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="panel">
+      <div class="panel-head"><div><div class="panel-title" data-ar="نشاط الاستفسارات" data-en="Inquiry activity">نشاط الاستفسارات</div><div class="panel-sub" data-ar="نظرة توضيحية على النشاط الأسبوعي" data-en="Illustrative weekly activity">نظرة توضيحية على النشاط الأسبوعي</div></div><span class="pill pill-new" data-ar="هذا الأسبوع" data-en="This week">هذا الأسبوع</span></div>
+      <div class="chart">
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:35%"></div><div class="bar alt" style="height:55%"></div></div><span class="bar-label">الأحد</span></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:60%"></div><div class="bar alt" style="height:42%"></div></div><span class="bar-label">الإثنين</span></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:48%"></div><div class="bar alt" style="height:72%"></div></div><span class="bar-label">الثلاثاء</span></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:75%"></div><div class="bar alt" style="height:48%"></div></div><span class="bar-label">الأربعاء</span></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:43%"></div><div class="bar alt" style="height:85%"></div></div><span class="bar-label">الخميس</span></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:58%"></div><div class="bar alt" style="height:35%"></div></div><span class="bar-label">الجمعة</span></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:30%"></div><div class="bar alt" style="height:62%"></div></div><span class="bar-label">السبت</span></div>
+      </div>
+      <div class="legend"><span><i class="dot" style="background:#D9D0E5"></i><span data-ar="استفسارات" data-en="Inquiries">استفسارات</span></span><span><i class="dot" style="background:#263653"></i><span data-ar="تمت معالجتها" data-en="Handled">تمت معالجتها</span></span></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><div class="panel-title" data-ar="حالة الاستفسارات" data-en="Inquiry status">حالة الاستفسارات</div><div class="panel-sub" data-ar="توزيع الاستفسارات حسب الحالة" data-en="Inquiries by status">توزيع الاستفسارات حسب الحالة</div></div><span style="color:var(--green);font-size:18px">◉</span></div>
+      <div class="status-list">
+        <div><div class="status-row"><span class="status-name"><i class="status-dot" style="background:var(--purple)"></i><span data-ar="جديد" data-en="New">جديد</span></span><strong id="newStatus">2</strong></div><div class="progress"><span id="newBar" style="width:50%;background:var(--purple)"></span></div></div>
+        <div><div class="status-row"><span class="status-name"><i class="status-dot" style="background:#D2A66C"></i><span data-ar="قيد المعالجة" data-en="In progress">قيد المعالجة</span></span><strong id="progressStatus">1</strong></div><div class="progress"><span id="progressBar" style="width:25%;background:#D2A66C"></span></div></div>
+        <div><div class="status-row"><span class="status-name"><i class="status-dot" style="background:var(--green)"></i><span data-ar="تم الحل" data-en="Resolved">تم الحل</span></span><strong id="doneStatus">1</strong></div><div class="progress"><span id="doneBar" style="width:25%;background:var(--green)"></span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="table-panel">
+    <div class="table-head"><div><div class="panel-title" data-ar="أحدث الاستفسارات" data-en="Recent inquiries">أحدث الاستفسارات</div><div class="panel-sub" data-ar="تابع آخر ما وصل إلى متجرك" data-en="See what is coming into your store">تابع آخر ما وصل إلى متجرك</div></div><button class="secondary-btn" onclick="showPage('inquiries')" data-ar="عرض الكل ←" data-en="View all →">عرض الكل ←</button></div>
+    <div class="table-wrap"><table><thead><tr><th data-ar="العميل" data-en="Customer">العميل</th><th data-ar="الموضوع" data-en="Subject">الموضوع</th><th data-ar="الأولوية" data-en="Priority">الأولوية</th><th data-ar="الحالة" data-en="Status">الحالة</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+  </div>
+</section>
+
+<section class="page" id="inquiries">
+  <div class="page-heading"><div><h1 data-ar="الاستفسارات" data-en="Inquiries">الاستفسارات</h1><p class="subtitle" data-ar="إدارة ومتابعة جميع رسائل عملائك." data-en="Manage and follow up on customer messages.">إدارة ومتابعة جميع رسائل عملائك.</p></div><button class="primary-btn" onclick="showPage('add')" data-ar="＋ إضافة استفسار" data-en="＋ Add inquiry">＋ إضافة استفسار</button></div>
+  <div class="table-panel">
+    <div class="table-head"><div class="panel-title" data-ar="كل الاستفسارات" data-en="All inquiries">كل الاستفسارات</div><div class="filters"><input id="searchInput" placeholder="ابحث عن عميل..." oninput="renderTables()"><select id="statusFilter" onchange="renderTables()"><option value="all">كل الحالات</option><option value="new">جديد</option><option value="progress">قيد المعالجة</option><option value="done">تم الحل</option></select></div></div>
+    <div class="table-wrap"><table><thead><tr><th data-ar="العميل" data-en="Customer">العميل</th><th data-ar="الموضوع" data-en="Subject">الموضوع</th><th data-ar="التاريخ" data-en="Date">التاريخ</th><th data-ar="الأولوية" data-en="Priority">الأولوية</th><th data-ar="الحالة" data-en="Status">الحالة</th><th data-ar="تحديث الحالة" data-en="Update status">تحديث الحالة</th></tr></thead><tbody id="allRows"></tbody></table></div>
+  </div>
+</section>
+
+<section class="page" id="add">
+  <div class="page-heading"><div><h1 data-ar="إضافة استفسار" data-en="Add inquiry">إضافة استفسار</h1><p class="subtitle" data-ar="سجّل استفساراً جديداً في مساحة متجرك." data-en="Record a new inquiry in your workspace.">سجّل استفساراً جديداً في مساحة متجرك.</p></div></div>
+  <div class="form-panel">
+    <div class="form-grid">
+      <div class="field"><label data-ar="اسم العميل" data-en="Customer name">اسم العميل</label><input id="customerName" placeholder="مثال: سارة أحمد"></div>
+      <div class="field"><label data-ar="البريد الإلكتروني" data-en="Email address">البريد الإلكتروني</label><input id="customerEmail" type="email" placeholder="name@email.com"></div>
+      <div class="field"><label data-ar="نوع الاستفسار" data-en="Inquiry category">نوع الاستفسار</label><select id="category"><option value="order">طلب / Order</option><option value="shipping">الشحن / Shipping</option><option value="product">منتج / Product</option><option value="return">استرجاع / Return</option><option value="complaint">شكوى / Complaint</option><option value="other">أخرى / Other</option></select></div>
+      <div class="field"><label data-ar="الأولوية" data-en="Priority">الأولوية</label><select id="priority"><option value="low">منخفضة / Low</option><option value="medium" selected>متوسطة / Medium</option><option value="high">عالية / High</option></select></div>
+      <div class="field full"><label data-ar="تفاصيل الاستفسار" data-en="Inquiry details">تفاصيل الاستفسار</label><textarea id="message" placeholder="اكتب تفاصيل الاستفسار هنا..."></textarea></div>
+    </div>
+    <div class="form-actions"><button class="primary-btn" onclick="addInquiry()" data-ar="حفظ الاستفسار ←" data-en="Save inquiry →">حفظ الاستفسار ←</button></div>
+  </div>
+</section>
+
+<section class="page" id="settings">
+  <div class="page-heading"><div><h1 data-ar="إعدادات المتجر" data-en="Store settings">إعدادات المتجر</h1><p class="subtitle" data-ar="تحكم في معلومات مساحة متجرك." data-en="Manage your store workspace information.">تحكم في معلومات مساحة متجرك.</p></div></div>
+  <div class="settings-grid">
+    <div class="setting-card"><h3 data-ar="معلومات المتجر" data-en="Store information">معلومات المتجر</h3><p data-ar="هذه المعلومات تظهر في مساحة متجرك." data-en="This information appears in your store workspace.">هذه المعلومات تظهر في مساحة متجرك.</p>
+      <div class="field"><label data-ar="اسم المتجر" data-en="Store name">اسم المتجر</label><input id="storeName" value="متجري"></div>
+      <div class="field"><label data-ar="وصف المتجر" data-en="Store description">وصف المتجر</label><textarea id="storeDescription" placeholder="اكتب وصفاً مختصراً لمتجرك"></textarea></div>
+      <button class="primary-btn" onclick="saveSettings()" data-ar="حفظ التغييرات" data-en="Save changes">حفظ التغييرات</button>
+    </div>
+    <div class="setting-card"><h3 data-ar="رابط صفحة المتجر" data-en="Store page link">رابط صفحة المتجر</h3><p data-ar="يمكن مشاركة رابط متجرك لاستقبال الاستفسارات. هذه معاينة تجريبية للرابط." data-en="Share your store link to receive inquiries. This is a demo link preview.">يمكن مشاركة رابط متجرك لاستقبال الاستفسارات. هذه معاينة تجريبية للرابط.</p>
+      <div class="store-link"><span id="storeUrl">nasaq.example/store/demo</span><button class="copy-btn" onclick="copyLink()" data-ar="نسخ" data-en="Copy">نسخ</button></div>
+      <div style="height:20px"></div>
+      <h3 data-ar="حالة الحساب" data-en="Account status">حالة الحساب</h3><p data-ar="أنت تستخدم حالياً نسخة تجريبية من لوحة التحكم. لم يتم تفعيل حساب متجر حقيقي بعد." data-en="You are currently using a demo dashboard. A real store account has not been activated yet.">أنت تستخدم حالياً نسخة تجريبية من لوحة التحكم. لم يتم تفعيل حساب متجر حقيقي بعد.</p>
+      <span class="pill pill-new" data-ar="نسخة تجريبية" data-en="Demo version">نسخة تجريبية</span>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const demoData=[
+ {id:1,name:"سارة أحمد",email:"sara@example.com",category:"order",message:"أرغب في معرفة حالة طلبي الأخير.",priority:"high",status:"new",date:"25 ديسمبر 2026"},
+ {id:2,name:"نورة خالد",email:"noura@example.com",category:"shipping",message:"هل يتوفر الشحن إلى مدينة أخرى؟",priority:"medium",status:"new",date:"24 ديسمبر 2026"},
+ {id:3,name:"ليان محمد",email:"layan@example.com",category:"product",message:"أحتاج تفاصيل أكثر عن المنتج.",priority:"low",status:"progress",date:"23 ديسمبر 2026"},
+ {id:4,name:"جود علي",email:"joud@example.com",category:"return",message:"أرغب في الاستفسار عن سياسة الاسترجاع.",priority:"medium",status:"done",date:"22 ديسمبر 2026"}
+];
+let inquiries=JSON.parse(localStorage.getItem("nasaq_demo_inquiries")||"null")||demoData;
+let language="ar";
+
+const labels={
+ category:{order:["طلب","Order"],shipping:["شحن","Shipping"],product:["منتج","Product"],return:["استرجاع","Return"],complaint:["شكوى","Complaint"],other:["أخرى","Other"]},
+ status:{new:["جديد","New"],progress:["قيد المعالجة","In progress"],done:["تم الحل","Resolved"]},
+ priority:{high:["عالية","High"],medium:["متوسطة","Medium"],low:["منخفضة","Low"]}
+};
+function t(ar,en){return language==="ar"?ar:en}
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ document.getElementById("sidebar").classList.remove("open");
+ const names={overview:["لوحة التحكم","Dashboard"],inquiries:["الاستفسارات","Inquiries"],add:["إضافة استفسار","Add inquiry"],settings:["إعدادات المتجر","Store settings"]};
+ document.querySelector(".breadcrumb").textContent=t("مساحة العمل / "+names[id][0],"Workspace / "+names[id][1]);
+}
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
+function toggleLanguage(){
+ language=language==="ar"?"en":"ar";
+ document.body.classList.toggle("en",language==="en");
+ document.documentElement.lang=language;
+ document.documentElement.dir=language==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(el=>el.textContent=el.dataset[language]);
+ document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[language]);
+ document.getElementById("searchInput").placeholder=t("ابحث عن عميل...","Search customers...");
+ renderTables();
+}
+function showToast(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;toast.classList.add("show");
+ setTimeout(()=>toast.classList.remove("show"),2500);
+}
+function saveData(){localStorage.setItem("nasaq_demo_inquiries",JSON.stringify(inquiries))}
+function getPill(type,value){
+ const item=labels[type][value];
+ return `<span class="pill ${type==="status"?"pill-"+value:""}">${item[language==="ar"?0:1]}</span>`;
+}
+function customerCell(name){
+ return `<div class="customer"><span class="mini-avatar">${name.charAt(0)}</span>${name}</div>`;
+}
+function renderTables(){
+ const recent=document.getElementById("recentRows");
+ const all=document.getElementById("allRows");
+ const search=(document.getElementById("searchInput")?.value||"").toLowerCase();
+ const filter=document.getElementById("statusFilter")?.value||"all";
+ const rows=inquiries.filter(x=>(x.name.toLowerCase().includes(search)||x.message.toLowerCase().includes(search))&&(filter==="all"||x.status===filter));
+ const row=(x,full=false)=>`<tr>
+ <td>${customerCell(x.name)}</td>
+ <td>${labels.category[x.category]?.[language==="ar"?0:1]||x.category}</td>
+ ${full?`<td>${x.date}</td>`:""}
+ <td><span class="priority ${x.priority}">● ${labels.priority[x.priority][language==="ar"?0:1]}</span></td>
+ <td>${getPill("status",x.status)}</td>
+ ${full?`<td><select onchange="updateStatus(${x.id},this.value)" style="border:1px solid var(--border);padding:7px;border-radius:7px;font-size:10px"><option value="new" ${x.status==="new"?"selected":""}>${labels.status.new[language==="ar"?0:1]}</option><option value="progress" ${x.status==="progress"?"selected":""}>${labels.status.progress[language==="ar"?0:1]}</option><option value="done" ${x.status==="done"?"selected":""}>${labels.status.done[language==="ar"?0:1]}</option></select></td>`:""}
+ </tr>`;
+ recent.innerHTML=inquiries.slice(0,4).map(x=>row(x)).join("")||`<tr><td colspan="4" class="empty">${t("لا توجد استفسارات بعد","No inquiries yet")}</td></tr>`;
+ all.innerHTML=rows.map(x=>row(x,true)).join("")||`<tr><td colspan="6" class="empty">${t("لا توجد نتائج","No results found")}</td></tr>`;
+ const total=inquiries.length,newN=inquiries.filter(x=>x.status==="new").length,prog=inquiries.filter(x=>x.status==="progress").length,done=inquiries.filter(x=>x.status==="done").length;
+ document.getElementById("totalCount").textContent=String(total).padStart(2,"0");
+ document.getElementById("newCount").textContent=String(newN).padStart(2,"0");
+ document.getElementById("progressCount").textContent=String(prog).padStart(2,"0");
+ document.getElementById("doneCount").textContent=String(done).padStart(2,"0");
+ document.getElementById("newStatus").textContent=newN;
+ document.getElementById("progressStatus").textContent=prog;
+ document.getElementById("doneStatus").textContent=done;
+ document.getElementById("newBar").style.width=(total?newN/total*100:0)+"%";
+ document.getElementById("progressBar").style.width=(total?prog/total*100:0)+"%";
+ document.getElementById("doneBar").style.width=(total?done/total*100:0)+"%";
+}
+function addInquiry(){
+ const name=document.getElementById("customerName").value.trim();
+ const email=document.getElementById("customerEmail").value.trim();
+ const message=document.getElementById("message").value.trim();
+ if(!name||!message){showToast(t("أدخلي اسم العميل وتفاصيل الاستفسار","Enter a customer name and inquiry details"));return}
+ inquiries.unshift({
+  id:Date.now(),name,email,category:document.getElementById("category").value,
+  priority:document.getElementById("priority").value,message,status:"new",
+  date:new Date().toLocaleDateString(language==="ar"?"ar-SA":"en-US")
+ });
+ saveData();renderTables();
+ document.getElementById("customerName").value="";
+ document.getElementById("customerEmail").value="";
+ document.getElementById("message").value="";
+ showToast(t("تمت إضافة الاستفسار بنجاح","Inquiry added successfully"));
+ showPage("inquiries");
+}
+function updateStatus(id,status){
+ const item=inquiries.find(x=>x.id===id);
+ if(item){item.status=status;saveData();renderTables();showToast(t("تم تحديث الحالة","Status updated"))}
+}
+function saveSettings(){
+ const name=document.getElementById("storeName").value.trim();
+ if(!name){showToast(t("أدخلي اسم المتجر","Enter a store name"));return}
+ localStorage.setItem("nasaq_store_name",name);
+ showToast(t("تم حفظ الإعدادات","Settings saved"));
+}
+function copyLink(){
+ const link=document.getElementById("storeUrl").textContent;
+ if(navigator.clipboard){navigator.clipboard.writeText(link).then(()=>showToast(t("تم نسخ الرابط","Link copied"))).catch(()=>showToast(link))}
+ else showToast(link);
+}
+const savedName=localStorage.getItem("nasaq_store_name");
+if(savedName)document.getElementById("storeName").value=savedName;
+renderTables();
+</script>
+</body>
+</html>
