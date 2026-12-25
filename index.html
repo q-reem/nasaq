@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نَسَق | Nasaq</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f5;color:#242b27;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:white;border-bottom:1px solid #eee}
+.logo{font-size:27px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#789080}
+nav a{margin:0 10px;color:#555;text-decoration:none;font-size:14px}
+.hero{padding:65px 8%;background:#e9eee9;text-align:center}
+.hero h1{font-size:42px;margin:0 0 15px}
+.hero p{color:#59665e;font-size:17px;line-height:1.8}
+button{background:#344c3e;color:white;border:0;padding:13px 23px;border-radius:8px;cursor:pointer;font-size:15px}
+main{max-width:1050px;margin:35px auto;padding:0 18px}
+h2{font-size:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.card{background:white;border:1px solid #eee;border-radius:12px;padding:22px}
+.card strong{font-size:27px;display:block;margin-bottom:8px}
+.panel{background:white;border:1px solid #eee;border-radius:12px;padding:24px;margin-top:25px}
+input,select,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ddd;border-radius:8px;font:inherit}
+textarea{min-height:110px}
+label{font-size:14px;color:#555}
+footer{text-align:center;padding:30px;color:#777;font-size:13px}
+#notice{margin-top:15px;color:#344c3e}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">نَسَق <span>NASAQ</span></div>
+ <nav>
+  <a href="#home">الرئيسية</a>
+  <a href="#dashboard">لوحة التحكم</a>
+  <a href="#contact">تواصل</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <h1>كل شيء في نسق.</h1>
+ <p>منصة واحدة لتنظيم محادثات متجرك<br>وتحسين تجربة عملائك.</p>
+ <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">أرسل استفسارك</button>
+</section>
+
+<main>
+<section id="dashboard">
+ <h2>نظرة عامة</h2>
+ <div class="cards">
+  <div class="card"><strong>—</strong>إجمالي الاستفسارات</div>
+  <div class="card"><strong>—</strong>استفسارات جديدة</div>
+  <div class="card"><strong>—</strong>قيد المعالجة</div>
+  <div class="card"><strong>—</strong>تم حلها</div>
+ </div>
+ <p style="color:#888;font-size:13px">ستظهر الإحصائيات الفعلية بعد ربط قاعدة البيانات.</p>
+</section>
+
+<section class="panel" id="contact">
+ <h2>تواصل مع المتجر</h2>
+ <form id="inquiryForm">
+  <label>الاسم</label>
+  <input id="customerName" required placeholder="اسمك">
+  <label>البريد الإلكتروني</label>
+  <input id="customerEmail" type="email" placeholder="بريدك الإلكتروني">
+  <label>نوع الاستفسار</label>
+  <select id="category">
+   <option value="order">الطلبات</option>
+   <option value="shipping">الشحن</option>
+   <option value="product">المنتجات</option>
+   <option value="return">الاسترجاع</option>
+   <option value="complaint">شكوى</option>
+   <option value="other">أخرى</option>
+  </select>
+  <label>رسالتك</label>
+  <textarea id="message" required placeholder="اكتبي استفسارك هنا"></textarea>
+  <button type="submit">إرسال الاستفسار</button>
+  <p id="notice"></p>
+ </form>
+</section>
+</main>
+
+<footer>نَسَق NASАQ · كل شيء في نسق.</footer>
+
+<script>
+document.getElementById("inquiryForm").addEventListener("submit", async function(e){
+ e.preventDefault();
+ document.getElementById("notice").textContent =
+ "النموذج جاهز، وسيتم تفعيل الإرسال بعد ربط قاعدة البيانات.";
+});
+</script>
+</body>
+</html>
