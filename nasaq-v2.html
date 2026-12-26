@@ -392,22 +392,65 @@ function renderTables(){
  document.getElementById("progressBar").style.width=(total?prog/total*100:0)+"%";
  document.getElementById("doneBar").style.width=(total?done/total*100:0)+"%";
 }
-function addInquiry(){
+async function addInquiry(){
  const name=document.getElementById("customerName").value.trim();
  const email=document.getElementById("customerEmail").value.trim();
  const message=document.getElementById("message").value.trim();
- if(!name||!message){showToast(t("أدخلي اسم العميل وتفاصيل الاستفسار","Enter a customer name and inquiry details"));return}
- inquiries.unshift({
-  id:Date.now(),name,email,category:document.getElementById("category").value,
-  priority:document.getElementById("priority").value,message,status:"new",
-  date:new Date().toLocaleDateString(language==="ar"?"ar-SA":"en-US")
- });
- saveData();renderTables();
- document.getElementById("customerName").value="";
- document.getElementById("customerEmail").value="";
- document.getElementById("message").value="";
- showToast(t("تمت إضافة الاستفسار بنجاح","Inquiry added successfully"));
- showPage("inquiries");
+ const category=document.getElementById("category").value;
+ const priority=document.getElementById("priority").value;
+
+ if(!name||!message){
+  showToast(t("أدخلي اسم العميل وتفاصيل الاستفسار","Enter a customer name and inquiry details"));
+  return;
+ }
+
+ try {
+  const response=await fetch(
+   "https://golueueznidanvhcgmjq.supabase.co/functions/v1/smart-function",
+   {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+     store_slug:"storeflow-demo",
+     customer_name:name,
+     customer_email:email,
+     category:category,
+     message:message
+    })
+   }
+  );
+
+  const result=await response.json();
+
+  if(!response.ok || !result.success){
+   throw new Error(result.error || "Submission failed");
+  }
+
+  inquiries.unshift({
+   id:result.inquiry_id,
+   name,
+   email,
+   category,
+   priority,
+   message,
+   status:"new",
+   date:new Date().toLocaleDateString(language==="ar"?"ar-SA":"en-US")
+  });
+
+  saveData();
+  renderTables();
+
+  document.getElementById("customerName").value="";
+  document.getElementById("customerEmail").value="";
+  document.getElementById("message").value="";
+
+  showToast(t("تم حفظ الاستفسار بنجاح","Inquiry saved successfully"));
+  showPage("inquiries");
+
+ } catch(error) {
+  console.error(error);
+  showToast(t("تعذر حفظ الاستفسار، حاولي مرة أخرى","Could not save inquiry. Please try again"));
+ }
 }
 function updateStatus(id,status){
  const item=inquiries.find(x=>x.id===id);
