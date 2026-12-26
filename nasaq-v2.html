@@ -495,6 +495,8 @@ renderTables();
   function showMerchantApp() {
   document.getElementById("authScreen").style.display = "none";
   document.querySelector(".app").style.display = "flex";
+    document.body.style.overflow = "";
+window.scrollTo(0, 0);
 }
 
 const authScreen = document.getElementById("authScreen");
@@ -506,7 +508,7 @@ authScreen.style.zIndex = "9999";
 authScreen.style.overflowY = "auto";
 
 merchantApp.style.display = "none";
-
+document.body.style.overflow = "hidden";
 async function registerMerchant() {
   const username = document.getElementById("authUsername").value.trim().toLowerCase();
   const email = document.getElementById("authEmail").value.trim();
