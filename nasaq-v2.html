@@ -315,8 +315,9 @@ body.en .store-link{direction:ltr}
 </main>
 </div>
 <div class="toast" id="toast"></div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+  
 const demoData=[
  {id:1,name:"سارة أحمد",email:"sara@example.com",category:"order",message:"أرغب في معرفة حالة طلبي الأخير.",priority:"high",status:"new",date:"25 ديسمبر 2026"},
  {id:2,name:"نورة خالد",email:"noura@example.com",category:"shipping",message:"هل يتوفر الشحن إلى مدينة أخرى؟",priority:"medium",status:"new",date:"24 ديسمبر 2026"},
@@ -325,7 +326,13 @@ const demoData=[
 ];
 let inquiries=JSON.parse(localStorage.getItem("nasaq_demo_inquiries")||"null")||demoData;
 let language="ar";
+const SUPABASE_URL = "https://golueueznidanvhcgmjq.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "ضعي_مفتاحك_العام_هنا";
 
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 const labels={
  category:{order:["طلب","Order"],shipping:["شحن","Shipping"],product:["منتج","Product"],return:["استرجاع","Return"],complaint:["شكوى","Complaint"],other:["أخرى","Other"]},
  status:{new:["جديد","New"],progress:["قيد المعالجة","In progress"],done:["تم الحل","Resolved"]},
